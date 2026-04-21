@@ -1,0 +1,86 @@
+{
+  "format_version": "development-plan.v1",
+  "project": {
+    "id": "project-coordexcasev2-1",
+    "name": "CoordexCaseV2_1",
+    "status": "active",
+    "current_phase_id": "phase-bootstrap",
+    "current_milestone_id": "milestone-single-player-foundation",
+    "current_subfunction_id": "sf-bootstrap-runtime",
+    "created_at": "2026-04-21T13:00:00+08:00",
+    "updated_at": "2026-04-21T13:00:00+08:00"
+  },
+  "phases": [
+    {
+      "id": "phase-bootstrap",
+      "title": "Single-player browser foundation",
+      "status": "active",
+      "summary": "Create the first bounded single-player PixiJS + Tilemap + TypeScript browser foundation.",
+      "current_milestone_id": "milestone-single-player-foundation",
+      "milestones": [
+        {
+          "id": "milestone-single-player-foundation",
+          "title": "Bootstrap playable browser foundation",
+          "status": "active",
+          "summary": "Lay down the minimum project files and one bounded visual asset brief for a single-player browser game.",
+          "acceptance_owner": "supervisor",
+          "current_subfunction_id": "sf-bootstrap-runtime",
+          "subfunctions": [
+            {
+              "id": "sf-bootstrap-runtime",
+              "title": "Scaffold PixiJS runtime foundation",
+              "owner_role": "engineer",
+              "status": "idle",
+              "objective": "Create the minimum project files for a PixiJS + tilemap + TypeScript single-player browser game foundation, including package.json, tsconfig.json, index.html, src/main.ts, and src/game/bootstrap.ts.",
+              "done_when": [
+                "The listed scaffold files exist.",
+                "The files consistently describe a PixiJS + tilemap + TypeScript single-player browser setup.",
+                "A concise runtime note is added to README.md."
+              ],
+              "refs": [
+                "AGENTS.md",
+                "docs/process/engineering-standards.md",
+                "docs/process/dedicated-browser-workflow.md"
+              ],
+              "updated_at": "2026-04-21T13:00:00+08:00"
+            },
+            {
+              "id": "sf-art-brief",
+              "title": "Write initial art direction brief",
+              "owner_role": "art_asset_producer",
+              "status": "idle",
+              "objective": "Write a concise asset direction brief for a single-player PixiJS + tilemap prototype, including tile size assumptions, palette direction, and initial asset naming guidance.",
+              "done_when": [
+                "docs/art/asset-brief.md exists.",
+                "The brief includes tile sizing, palette direction, and naming guidance."
+              ],
+              "refs": [
+                "AGENTS.md",
+                "docs/architecture/client-structure.md"
+              ],
+              "updated_at": "2026-04-21T13:00:00+08:00"
+            },
+            {
+              "id": "sf-asset-manifest",
+              "title": "Create initial asset manifest placeholder",
+              "owner_role": "engineer",
+              "status": "idle",
+              "objective": "Create a first asset manifest placeholder that references the current art brief and establishes a predictable asset-loading entry for the runtime.",
+              "done_when": [
+                "src/game/assetManifest.ts exists.",
+                "The file references the current asset categories in a stable structure."
+              ],
+              "refs": [
+                "AGENTS.md",
+                "docs/art/asset-brief.md"
+              ],
+              "updated_at": "2026-04-21T13:00:00+08:00"
+            }
+          ],
+          "updated_at": "2026-04-21T13:00:00+08:00"
+        }
+      ],
+      "updated_at": "2026-04-21T13:00:00+08:00"
+    }
+  ]
+}

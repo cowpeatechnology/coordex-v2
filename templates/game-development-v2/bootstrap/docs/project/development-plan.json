@@ -1,0 +1,14 @@
+{
+  "format_version": "development-plan.v1",
+  "project": {
+    "id": "project-{{PROJECT_NAME}}",
+    "name": "{{PROJECT_NAME}}",
+    "status": "active",
+    "current_phase_id": null,
+    "current_milestone_id": null,
+    "current_subfunction_id": null,
+    "created_at": "{{NOW_ISO}}",
+    "updated_at": "{{NOW_ISO}}"
+  },
+  "phases": []
+}

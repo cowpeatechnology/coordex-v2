@@ -1,0 +1,64 @@
+{
+  // development-active.jsonc
+  // ---------------------------------------------------------------------------
+  // Purpose
+  // - This file is the hot execution pointer for the current active work only.
+  // - Roles should read this file first after startup, resume, or compaction.
+  // - This file should be overwritten when the active subfunction changes.
+  // - This file is intentionally small so a role can recover with minimal reads.
+  //
+  // Read order
+  // 1. Read this file.
+  // 2. If `owner_role` is not your role, stop and wait.
+  // 3. If `owner_role` is your role, read only `must_read`.
+  // 4. Only if more context is still needed, jump to the matching node in
+  //    `development-plan.json`.
+  //
+  // Write discipline
+  // - Coordex owns this file.
+  // - Roles do not rewrite this file directly.
+  // - Update this file after the plan state is updated.
+  // ---------------------------------------------------------------------------
+  "format_version": "development-active.v1",
+
+  "project_id": "project-my-immortal-sect",
+
+  // One of:
+  // - "none"      : no active work
+  // - "running"   : active subfunction is in progress
+  // - "submitted" : active subfunction is waiting for supervisor review
+  // - "blocked"   : active subfunction is blocked
+  "active_state": "running",
+
+  // Null means the project is waiting for a new milestone or a new human
+  // decision and no subfunction is currently active.
+  "phase_id": "phase-m1",
+  "milestone_id": "milestone-m1-e",
+  "subfunction_id": "sf-m1-e-002",
+
+  // Exactly one owner role for the active subfunction.
+  "owner_role": "engineer",
+
+  // Repeat the current subfunction status here so a role or UI does not need to
+  // re-read the full plan file just to know the current state.
+  "status": "running",
+
+  // The execution payload. A role should treat this as the shortest canonical
+  // statement of what to do now.
+  "objective": "Implement the scoped authority-backed defend / recover / victory / defeat settlement path and return bounded evidence.",
+
+  // Minimal acceptance target for the current active subfunction.
+  "done_when": [
+    "The documented preview path can show the scoped authority path running.",
+    "The authority runtime start or check command is recorded.",
+    "The required feature or project docs are updated."
+  ],
+
+  // Read only these first. Keep this list short.
+  "must_read": [
+    "docs/features/F-004-sect-map-m1-gameplay-foundation.md#authority-combat-scope",
+    "docs/process/dedicated-browser-workflow.md"
+  ],
+
+  "updated_at": "2026-04-21T12:20:00+08:00"
+}

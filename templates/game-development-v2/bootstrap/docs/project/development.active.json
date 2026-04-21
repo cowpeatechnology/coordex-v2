@@ -1,0 +1,14 @@
+{
+  "format_version": "development-active.v1",
+  "project_id": "project-{{PROJECT_NAME}}",
+  "active_state": "none",
+  "phase_id": null,
+  "milestone_id": null,
+  "subfunction_id": null,
+  "owner_role": null,
+  "status": null,
+  "objective": "",
+  "done_when": [],
+  "must_read": [],
+  "updated_at": "{{NOW_ISO}}"
+}

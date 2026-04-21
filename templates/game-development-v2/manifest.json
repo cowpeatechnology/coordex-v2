@@ -1,0 +1,56 @@
+{
+  "key": "game-development-v2",
+  "label": "Game Development V2",
+  "description": "Structured plan + active pointer + append-only log scaffold for game projects with Coordex-owned workflow mechanics.",
+  "directoryName": "Agents",
+  "sharedStartupDocCandidates": [
+    "docs/project/development.active.json",
+    "docs/project/development-plan.json",
+    "docs/process/development-execution-manual.md",
+    "docs/process/minimal-role-rules.md",
+    "docs/process/development-event-protocol.md",
+    "docs/process/engineering-standards.md",
+    "docs/process/dedicated-browser-workflow.md"
+  ],
+  "roles": [
+    {
+      "key": "supervisor",
+      "label": "supervisor",
+      "directoryName": "supervisor",
+      "description": "Acceptance owner. Reviews submitted subfunctions and emits accept or reject events.",
+      "defaultChatTitle": "supervisor",
+      "startupDocCandidates": [
+        "docs/project/development.active.json",
+        "docs/project/development.log.jsonl",
+        "docs/process/development-event-protocol.md"
+      ]
+    },
+    {
+      "key": "engineer",
+      "label": "engineer",
+      "directoryName": "engineer",
+      "description": "Primary execution role for technical implementation and bounded evidence submission.",
+      "defaultChatTitle": "engineer",
+      "startupDocCandidates": [
+        "docs/project/development.active.json",
+        "docs/process/development-event-protocol.md",
+        "docs/process/dedicated-browser-workflow.md",
+        "docs/process/browser-runtime-workflow.md",
+        "docs/architecture/client-structure.md"
+      ]
+    },
+    {
+      "key": "art_asset_producer",
+      "label": "art_asset_producer",
+      "directoryName": "art_asset_producer",
+      "description": "Primary execution role for visual deliverables and bounded evidence submission.",
+      "defaultChatTitle": "art_asset_producer",
+      "startupDocCandidates": [
+        "docs/project/development.active.json",
+        "docs/process/development-event-protocol.md",
+        "docs/process/dedicated-browser-workflow.md",
+        "docs/architecture/client-structure.md"
+      ]
+    }
+  ]
+}

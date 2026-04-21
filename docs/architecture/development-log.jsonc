@@ -1,0 +1,199 @@
+{
+  // development-log.jsonc
+  // ---------------------------------------------------------------------------
+  // Purpose
+  // - This file is the annotated schema draft for the runtime append-only log.
+  // - The real runtime log file should be named:
+  //   `docs/project/development.log.jsonl`
+  // - Every meaningful status transition or routing action should append one
+  //   event here.
+  // - The current state does not live here; the current state lives in
+  //   development-plan.jsonc.
+  // - This file explains how a node reached its current state.
+  //
+  // Normal usage
+  // 1. Update development-plan.jsonc first.
+  // 2. Append exactly one event describing that change.
+  // 3. Keep one event equal to one state transition or one routing decision.
+  // 4. Store evidence references here instead of duplicating large details in
+  //    the plan snapshot.
+  //
+  // Recommended discipline
+  // - Never paste full chat transcripts here.
+  // - Never store huge browser dumps here.
+  // - Store references, ids, file paths, preview URLs, command ids, commit ids,
+  //   and concise notes.
+  // - If the file grows too large later, it can be rotated by milestone, but
+  //   the event schema should stay the same.
+  // ---------------------------------------------------------------------------
+  "format_version": "development-log.v1",
+
+  "enums": {
+    // What kind of node this event is about.
+    "target_type": [
+      "project",
+      "phase",
+      "milestone",
+      "subfunction"
+    ],
+
+    // Who created the event.
+    "actor": [
+      "human",
+      "supervisor",
+      "engineer",
+      "art_asset_producer",
+      "coordex"
+    ],
+
+    // Event action type.
+    "action": [
+      "create",
+      "activate",
+      "start",
+      "submit",
+      "accept",
+      "reject",
+      "block",
+      "unblock",
+      "handoff",
+      "note",
+      "archive"
+    ],
+
+    // Optional status transition targets.
+    // For phase and milestone events, use the phase / milestone status set.
+    // For subfunction events, use the subfunction status set.
+    "phase_or_milestone_status": [
+      "planned",
+      "active",
+      "accepted",
+      "archived"
+    ],
+    "subfunction_status": [
+      "idle",
+      "running",
+      "blocked",
+      "submitted",
+      "accepted",
+      "rejected",
+      "archived"
+    ]
+  },
+
+  "events": [
+    {
+      // Stable event id. One event id per append.
+      "event_id": "evt-20260421-0001",
+
+      // ISO timestamp.
+      "ts": "2026-04-21T12:10:00+08:00",
+
+      // What node this event is about.
+      "target_type": "subfunction",
+      "target_id": "sf-m1-e-001",
+
+      // Optional convenience links so a consumer does not need to scan the full
+      // plan tree to locate the target.
+      "phase_id": "phase-m1",
+      "milestone_id": "milestone-m1-e",
+
+      // Who made the change.
+      "actor": "supervisor",
+
+      // Optional receiver when the event is a handoff, submission, or routed
+      // result.
+      "to_role": "human",
+
+      // One of action enum.
+      "action": "accept",
+
+      // Status transition. Leave null only for pure note events.
+      "status_before": "submitted",
+      "status_after": "accepted",
+
+      // Bounded references only.
+      "evidence": [
+        "docs/project/development-plan.json#sf-m1-e-001",
+        "docs/process/dedicated-browser-workflow.md"
+      ],
+
+      // One short human-readable sentence. Keep it concise.
+      "note": "Scope and acceptance contract were frozen; host validation remains out of scope."
+    },
+    {
+      "event_id": "evt-20260421-0002",
+      "ts": "2026-04-21T12:20:00+08:00",
+      "target_type": "subfunction",
+      "target_id": "sf-m1-e-002",
+      "phase_id": "phase-m1",
+      "milestone_id": "milestone-m1-e",
+      "actor": "human",
+      "to_role": "engineer",
+      "action": "start",
+      "status_before": "idle",
+      "status_after": "running",
+      "evidence": [
+        "ui:execute-button/sf-m1-e-002"
+      ],
+      "note": "Started the engineer-owned implementation subfunction from the plan UI."
+    },
+    {
+      "event_id": "evt-20260421-0003",
+      "ts": "2026-04-21T12:40:00+08:00",
+      "target_type": "subfunction",
+      "target_id": "sf-m1-e-002",
+      "phase_id": "phase-m1",
+      "milestone_id": "milestone-m1-e",
+      "actor": "engineer",
+      "to_role": "supervisor",
+      "action": "submit",
+      "status_before": "running",
+      "status_after": "submitted",
+      "evidence": [
+        "preview:http://127.0.0.1:9333/tab/authority-combat",
+        "command:go-run-server-20260421-01",
+        "doc:docs/features/F-004-sect-map-m1-gameplay-foundation.md",
+        "git:abc123def456"
+      ],
+      "note": "Submitted bounded evidence for authority defend / recover / victory / defeat closure."
+    },
+    {
+      "event_id": "evt-20260421-0004",
+      "ts": "2026-04-21T12:50:00+08:00",
+      "target_type": "subfunction",
+      "target_id": "sf-m1-e-003",
+      "phase_id": "phase-m1",
+      "milestone_id": "milestone-m1-e",
+      "actor": "supervisor",
+      "to_role": "human",
+      "action": "reject",
+      "status_before": "submitted",
+      "status_after": "rejected",
+      "evidence": [
+        "preview:http://127.0.0.1:9333/tab/authority-combat",
+        "doc:docs/features/F-004-sect-map-m1-gameplay-foundation.md"
+      ],
+      "note": "Rejected acceptance because the preview evidence did not yet prove the recover path."
+    },
+    {
+      "event_id": "evt-20260421-0005",
+      "ts": "2026-04-21T13:10:00+08:00",
+      "target_type": "milestone",
+      "target_id": "milestone-m1-e",
+      "phase_id": "phase-m1",
+      "milestone_id": "milestone-m1-e",
+      "actor": "supervisor",
+      "to_role": "human",
+      "action": "accept",
+      "status_before": "active",
+      "status_after": "accepted",
+      "evidence": [
+        "docs/project/development-plan.json#milestone-m1-e",
+        "git:def789abc012",
+        "preview:http://127.0.0.1:9333/tab/authority-combat-final"
+      ],
+      "note": "Accepted milestone M1-E as the scoped authority combat closure."
+    }
+  ]
+}

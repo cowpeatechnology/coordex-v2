@@ -1,0 +1,305 @@
+{
+  // development-plan.jsonc
+  // ---------------------------------------------------------------------------
+  // Purpose
+  // - This file is the single execution snapshot for a project.
+  // - Read this file first after startup, resume, or compaction.
+  // - Update this file in place when execution state changes.
+  // - Do not store long chat transcripts here.
+  // - Do not duplicate detailed acceptance or rejection prose here.
+  // - Put event-by-event history and evidence references into the runtime log
+  //   file `docs/project/development.log.jsonl`.
+  //
+  // Normal usage
+  // 1. Read `project.current_phase_id`, `project.current_milestone_id`, and
+  //    `project.current_subfunction_id`.
+  // 2. Jump directly to that phase / milestone / subfunction by id.
+  // 3. Read only that node plus `refs.must_read`.
+  // 4. Execute only the current subfunction owner scope.
+  // 5. When state changes, update this file first, then append one event to
+  //    `docs/project/development.log.jsonl`.
+  //
+  // File discipline
+  // - This file is the authoritative current state.
+  // - Status belongs here.
+  // - Evidence details do not belong here; keep them in the log.
+  // - If a large reference document exists, point to it in `refs.optional`
+  //   instead of forcing every role to read it on every turn.
+  // ---------------------------------------------------------------------------
+  "format_version": "development-plan.v1",
+
+  // Enum reference for fields used in this file.
+  "enums": {
+    // Project-level overall state.
+    "project_status": [
+      "active",
+      "paused",
+      "archived"
+    ],
+
+    // Phase and milestone states are intentionally simple.
+    "phase_status": [
+      "planned",
+      "active",
+      "accepted",
+      "archived"
+    ],
+    "milestone_status": [
+      "planned",
+      "active",
+      "accepted",
+      "archived"
+    ],
+
+    // Subfunction states are the real execution states.
+    "subfunction_status": [
+      "idle",
+      "running",
+      "blocked",
+      "submitted",
+      "accepted",
+      "rejected",
+      "archived"
+    ],
+
+    // Default role enum. A project may extend this set later if needed.
+    "role": [
+      "human",
+      "supervisor",
+      "engineer",
+      "art_asset_producer"
+    ]
+  },
+
+  "project": {
+    // Stable project id. Do not recycle ids.
+    "id": "project-my-immortal-sect",
+
+    // Human-readable project name.
+    "name": "My Immortal Sect",
+
+    // One of project_status.
+    "status": "active",
+
+    // Current execution pointers.
+    // A role should read these first, then jump by id instead of scanning the
+    // full file linearly every time.
+    "current_phase_id": "phase-m1",
+    "current_milestone_id": "milestone-m1-e",
+    "current_subfunction_id": "sf-m1-e-002",
+
+    // Optional quick counters for UI or resume summaries.
+    "progress": {
+      "phases_total": 1,
+      "phases_accepted": 0,
+      "milestones_total": 1,
+      "milestones_accepted": 0,
+      "subfunctions_total": 3,
+      "subfunctions_accepted": 1
+    },
+
+    "created_at": "2026-04-21T12:00:00+08:00",
+    "updated_at": "2026-04-21T12:20:00+08:00"
+  },
+
+  "phases": [
+    {
+      // Stable phase id.
+      "id": "phase-m1",
+
+      // Human-readable title.
+      "title": "M1 authority combat closure",
+
+      // One of phase_status.
+      "status": "active",
+
+      // One concise sentence. This is a pointer, not a long spec.
+      "summary": "Close the minimum authority-backed combat loop before any platform-container validation work.",
+
+      // Fast pointer for resume.
+      "current_milestone_id": "milestone-m1-e",
+
+      // Optional references for the whole phase.
+      "refs": {
+        // Read these if the role needs phase-wide context.
+        "must_read": [
+          "AGENTS.md",
+          "docs/process/engineering-standards.md"
+        ],
+        // Read these only if the current task actually needs them.
+        "optional": [
+          "docs/vision/design-decisions.md#authority-combat-direction"
+        ]
+      },
+
+      "milestones": [
+        {
+          "id": "milestone-m1-e",
+          "title": "M1-E authority combat closure",
+          "status": "active",
+
+          // This field replaces free-form current-plan goal text at the
+          // milestone level.
+          "summary": "Move defend / recover / victory / defeat settlement into the minimum shared + Go + Hollywood authority path.",
+
+          // Who decides final acceptance for this milestone.
+          "acceptance_owner": "supervisor",
+
+          // Fast pointer for resume.
+          "current_subfunction_id": "sf-m1-e-002",
+
+          // Optional milestone-local references.
+          "refs": {
+            "must_read": [
+              "docs/features/F-004-sect-map-m1-gameplay-foundation.md#authority-combat-scope"
+            ],
+            "optional": [
+              "docs/architecture/server-structure.md#simulation-authority-path",
+              "docs/architecture/client-structure.md#preview-entry"
+            ]
+          },
+
+          "subfunctions": [
+            {
+              // Stable subfunction id. Use this as the main routing key in chat,
+              // logs, UI actions, and evidence lookups.
+              "id": "sf-m1-e-001",
+
+              "title": "Freeze M1-E scope and acceptance contract",
+
+              // Exactly one owner role. Must be one of role enum.
+              "owner_role": "supervisor",
+
+              // One of subfunction_status.
+              "status": "accepted",
+
+              // The concrete thing to do. This replaces today's free-form
+              // Description field as the true execution payload.
+              "objective": "Freeze the exact M1-E in-scope and out-of-scope boundary plus acceptance contract before implementation starts.",
+
+              // Keep constraints bounded and execution-relevant.
+              "constraints": [
+                "Do not include WeChat or Douyin host validation unless the human explicitly asks for it.",
+                "Do not widen scope into resource-refresh authority, persistence, protobuf, or new gameplay."
+              ],
+
+              // What must be true before this subfunction can move to
+              // submitted or accepted.
+              "validation": [
+                "The scope boundary is explicit and machine-readable in this plan file.",
+                "The next worker-owned subfunction clearly names validation and required record updates."
+              ],
+
+              // Precise references for this subfunction.
+              "refs": {
+                // Read these before acting.
+                "must_read": [
+                  "AGENTS.md",
+                  "docs/project/project-method.md"
+                ],
+
+                // Read only if deeper context is needed.
+                "optional": [
+                  "docs/process/thread-conversation-protocol.md",
+                  "docs/process/structured-agent-communication-protocol.md"
+                ]
+              },
+
+              // Durable records that must be touched before the task can be
+              // submitted as complete.
+              "required_records": [
+                "docs/project/development-plan.json",
+                "docs/project/development.log.jsonl"
+              ],
+
+              // Other subfunction ids that must already be accepted before this
+              // one can start.
+              "depends_on": [],
+
+              // Expected next subfunction ids after this one is accepted.
+              "next_ids": [
+                "sf-m1-e-002"
+              ],
+
+              "updated_at": "2026-04-21T12:10:00+08:00"
+            },
+            {
+              "id": "sf-m1-e-002",
+              "title": "Implement authority-backed defend / recover / victory / defeat path",
+              "owner_role": "engineer",
+              "status": "running",
+              "objective": "Implement the scoped authority-backed defend / recover / victory / defeat settlement path and return bounded evidence.",
+              "constraints": [
+                "Stay inside the M1-E scope frozen by sf-m1-e-001.",
+                "Prefer the existing dedicated Chrome preview path over new ad-hoc browser tabs.",
+                "Do not add WeChat or Douyin host validation work."
+              ],
+              "validation": [
+                "The documented preview path can show the scoped authority path running.",
+                "The authority runtime start or check command is recorded.",
+                "The required feature or project docs are updated."
+              ],
+              "refs": {
+                "must_read": [
+                  "docs/features/F-004-sect-map-m1-gameplay-foundation.md#authority-combat-scope",
+                  "docs/process/dedicated-browser-workflow.md"
+                ],
+                "optional": [
+                  "docs/architecture/server-structure.md#simulation-authority-path",
+                  "docs/architecture/client-structure.md#preview-entry"
+                ]
+              },
+              "required_records": [
+                "docs/project/development-plan.json",
+                "docs/project/development.log.jsonl",
+                "docs/features/F-004-sect-map-m1-gameplay-foundation.md"
+              ],
+              "depends_on": [
+                "sf-m1-e-001"
+              ],
+              "next_ids": [
+                "sf-m1-e-003"
+              ],
+              "updated_at": "2026-04-21T12:20:00+08:00"
+            },
+            {
+              "id": "sf-m1-e-003",
+              "title": "Accept M1-E and close milestone records",
+              "owner_role": "supervisor",
+              "status": "idle",
+              "objective": "Review the engineer evidence, accept or reject the scoped M1-E milestone, and advance the plan pointers.",
+              "constraints": [
+                "Accept only the scoped authority combat closure, not platform-container validation.",
+                "If evidence is insufficient, reject with a concise reason and keep the milestone active."
+              ],
+              "validation": [
+                "A clear accept or reject decision is written into development.log.",
+                "If accepted, milestone status becomes accepted and current pointers advance."
+              ],
+              "refs": {
+                "must_read": [
+                  "docs/features/F-004-sect-map-m1-gameplay-foundation.md",
+                  "docs/project/development.log.jsonl"
+                ],
+                "optional": []
+              },
+              "required_records": [
+                "docs/project/development-plan.json",
+                "docs/project/development.log.jsonl"
+              ],
+              "depends_on": [
+                "sf-m1-e-002"
+              ],
+              "next_ids": [],
+              "updated_at": "2026-04-21T12:20:00+08:00"
+            }
+          ],
+
+          "updated_at": "2026-04-21T12:20:00+08:00"
+        }
+      ],
+
+      "updated_at": "2026-04-21T12:20:00+08:00"
+    }
+  ]
+}
